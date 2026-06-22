@@ -1,0 +1,5 @@
+# Local-only: expose Twenty Postgres on host :5434 for Artisan live-data + relations grounding (read-only).
+services:
+  db:
+    ports:
+      - "5434:5432"

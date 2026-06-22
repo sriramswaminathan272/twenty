@@ -13,5 +13,9 @@ export const getEmptyStateTitle = (
     return t`No workflow runs yet`;
   }
 
+  if (objectNameSingular === CoreObjectNameSingular.Company) {
+    return t`No companies yet — add your first one to get started.`;
+  }
+
   return t`Add your first ${objectLabel}`;
 };
