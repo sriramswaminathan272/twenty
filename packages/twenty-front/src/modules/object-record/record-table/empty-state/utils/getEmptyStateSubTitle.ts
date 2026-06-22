@@ -13,5 +13,9 @@ export const getEmptyStateSubTitle = (
     return t`Run a workflow and return here to view its executions`;
   }
 
+  if (objectNameSingular === CoreObjectNameSingular.Company) {
+    return '';
+  }
+
   return t`Use our API or add your first ${objectLabel} manually`;
 };
