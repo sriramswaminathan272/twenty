@@ -2,6 +2,14 @@ import { CoreObjectNameSingular } from 'twenty-shared/types';
 import { getEmptyStateTitle } from '@/object-record/record-table/empty-state/utils/getEmptyStateTitle';
 
 describe('getEmptyStateTitle', () => {
+  it('should return the correct title for company', () => {
+    const title = getEmptyStateTitle(
+      CoreObjectNameSingular.Company,
+      'Company',
+    );
+    expect(title).toBe('No companies yet — add your first one.');
+  });
+
   it('should return the correct title for workflow version', () => {
     const title = getEmptyStateTitle(
       CoreObjectNameSingular.WorkflowVersion,

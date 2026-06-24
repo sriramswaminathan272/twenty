@@ -5,6 +5,10 @@ export const getEmptyStateTitle = (
   objectNameSingular: string,
   objectLabel: string,
 ) => {
+  if (objectNameSingular === CoreObjectNameSingular.Company) {
+    return t`No companies yet — add your first one.`;
+  }
+
   if (objectNameSingular === CoreObjectNameSingular.WorkflowVersion) {
     return t`No workflow versions yet`;
   }
