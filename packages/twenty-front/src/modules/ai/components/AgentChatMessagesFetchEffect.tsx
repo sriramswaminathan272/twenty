@@ -144,12 +144,17 @@ export const AgentChatMessagesFetchEffect = () => {
   );
 
   const handleRefetchMessages = useCallback(() => {
-    if (isNewThread) {
+    const latestThreadId = store.get(currentAiChatThreadState.atom);
+    const isCurrentlyNewThread =
+      latestThreadId === null ||
+      latestThreadId === AGENT_CHAT_NEW_THREAD_DRAFT_KEY;
+
+    if (isCurrentlyNewThread) {
       return;
     }
 
-    refetchAgentChatMessages();
-  }, [refetchAgentChatMessages, isNewThread]);
+    refetchAgentChatMessages({ threadId: latestThreadId });
+  }, [refetchAgentChatMessages, store]);
 
   useListenToBrowserEvent({
     eventName: AGENT_CHAT_REFETCH_MESSAGES_EVENT_NAME,
